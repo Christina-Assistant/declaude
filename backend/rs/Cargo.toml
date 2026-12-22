@@ -1,0 +1,17 @@
+[package]
+name = "rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+actix-web = "4"
+mysql = "*"
+sqlx = { version = "0.9.1", features = [
+    "runtime-tokio",
+    "tls-native-tls",
+    "mysql",
+    # 如果 MySQL 未启用 TLS 且使用 caching_sha2_password（默认），需要下面这项：
+    "mysql-rsa",
+] }
+tokio = { version = "1", features = ["full"] }
+dotenvy = "0.15"    
